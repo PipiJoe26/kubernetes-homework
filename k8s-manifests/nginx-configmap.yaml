@@ -1,0 +1,65 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nginx-config
+  namespace: n09hui
+data:
+  nginx.conf: |
+    server {
+        listen 80;
+        server_name _;
+
+        location / {
+            root /usr/share/nginx/html;
+            index index.html;
+        }
+
+        location /api/ {
+            proxy_pass http://python-backend:5000;
+            proxy_set_header Host $host;
+            proxy_set_header X-Real-IP $remote_addr;
+        }
+
+        location /health {
+            proxy_pass http://python-backend:5000/health;
+            proxy_set_header Host $host;
+            proxy_set_header X-Real-IP $remote_addr;
+        }
+    }
+  index.html: |
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Kubernetes Homework of N09HUI - Two-Tier Web App</title>
+        <style>
+            body { font-family: Arial, sans-serif; max-width: 700px; margin: 40px auto; padding: 0 20px; }
+            button { padding: 10px 16px; margin: 5px 5px 15px 0; cursor: pointer; font-size: 14px; }
+            pre { background: #f4f4f4; padding: 15px; border-radius: 5px; overflow-x: auto; }
+        </style>
+    </head>
+    <body>
+        <h1>Kubernetes Homework of N09HUI - Two-Tier Web Application (Updated v2)</h1>
+        <p>Nginx Frontend + Python Backend</p>
+        <div>
+            <button onclick="callApi('/api/message')">Get Message (/api/message)</button>
+            <button onclick="callApi('/api/info')">Get Backend Info (/api/info)</button>
+            <button onclick="callApi('/api/compute?seconds=3')">Run Compute 3s (/api/compute)</button>
+        </div>
+        <h3>Response:</h3>
+        <pre id="output">Click a button above to test the Python backend...</pre>
+        <script>
+            async function callApi(endpoint) {
+                const output = document.getElementById('output');
+                output.textContent = 'Loading...';
+                try {
+                    const response = await fetch(endpoint);
+                    const data = await response.json();
+                    output.textContent = JSON.stringify(data, null, 2);
+                } catch (err) {
+                    output.textContent = 'Error: ' + err;
+                }
+            }
+        </script>
+    </body>
+    </html>

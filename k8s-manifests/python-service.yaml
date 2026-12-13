@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: python-backend
+  namespace: n09hui
+spec:
+  type: ClusterIP
+  selector:
+    app: python-backend
+  ports:
+  - port: 5000
+    targetPort: 5000

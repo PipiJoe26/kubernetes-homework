@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: load-generator-config
+  namespace: n09hui
+data:
+  BACKEND_URL: "http://python-backend:5000"
+  REQUEST_INTERVAL: "5"
+  COMPUTE_DURATION: "1"
+  CONCURRENT_REQUESTS: "1"
