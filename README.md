@@ -220,6 +220,45 @@ $ curl [http://10.254.0.88:30081/api/info](http://10.254.0.88:30081/api/info)
 $ curl "[http://10.254.0.88:30081/api/compute?seconds=3](http://10.254.0.88:30081/api/compute?seconds=3)"
 {"calculation":"prime numbers","execution_time":3.04,"hostname":"python-backend-75cf46fd76-t9c8g","result":29641}
 ```
+```
+kube@jump:~/work/N09HUI$ curl http://10.254.0.88:30081
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Kubernetes Homework - Two-Tier Web Application</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 700px; margin: 40px auto; padding: 0 20px; }
+        button { padding: 10px 16px; margin: 5px 5px 15px 0; cursor: pointer; font-size: 14px; }
+        pre { background: #f4f4f4; padding: 15px; border-radius: 5px; overflow-x: auto; }
+    </style>
+</head>
+<body>
+    <h1>Kubernetes Homework - Two-Tier Web Application</h1>
+    <p>Nginx Frontend + Python Backend (Deployed via Helm)</p>
+    <div>
+        <button onclick="callApi('/api/message')">Get Message (/api/message)</button>
+        <button onclick="callApi('/api/info')">Get Backend Info (/api/info)</button>
+        <button onclick="callApi('/api/compute?seconds=3')">Run Compute 3s (/api/compute)</button>
+    </div>
+    <h3>Response:</h3>
+    <pre id="output">Click a button above to test the Python backend...</pre>
+    <script>
+        async function callApi(endpoint) {
+            const output = document.getElementById('output');
+            output.textContent = 'Loading...';
+            try {
+                const response = await fetch(endpoint);
+                const data = await response.json();
+                output.textContent = JSON.stringify(data, null, 2);
+            } catch (err) {
+                output.textContent = 'Error: ' + err;
+            }
+        }
+    </script>
+</body>
+</html>
+```
 
 ### 10.2. Erőforrás-fogyasztás terhelés alatt (`kubectl top pods`)
 ```text
